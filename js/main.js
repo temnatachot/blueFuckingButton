@@ -9,25 +9,34 @@ document.querySelector("button").addEventListener("click",(event) => {
 
 const getJsonPlaceholder = async () => {
     const response = await fetch("https://jsonplaceholder.typicode.com/posts");
-    const jsonUserData = await response.json();
-    return jsonUserData; 
+    const jsonPostData = await response.json();
+    return jsonPostData; 
 }
 
 const showJsonPlaceholder = async () => {
-    const posts = await getJsonPlaceholder();
-    displayPost(posts);
+    const data = await getJsonPlaceholder();
+    displayPost(data);
 }
 
 const displayPost = (posts) => {
     const container = document.getElementById('view2');
+    const fragment = document.createDocumentFragment();
+
+
+    
             posts.forEach(post => {
                 const postElement = document.createElement('div');            
-                postElement.innerHTML = `
-                    <h2>${post.title}</h2>
-                    <p>${post.body}</p>
-                    <small>User ID: ${post.userId}</small>
-                `;
                 postElement.classList.add('box');
-                container.appendChild(postElement);
+                const h2 = document.createElement('h2');
+                h2.textContent = post.title;
+                const p = document.createElement('p');
+                p.textContent = post.body
+                const userId = document.createElement('small');
+                userId.textContent = `User ID: ${post.userId}`;
+                postElement.appendChild(h2);
+                postElement.appendChild(p);
+                postElement.appendChild(userId);
+                fragment.appendChild(postElement);
             });
+            container.appendChild(fragment);
 }
